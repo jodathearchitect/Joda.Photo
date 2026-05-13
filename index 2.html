@@ -1,0 +1,1681 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <meta name="theme-color" content="#0d0c0b">
+  <meta name="description" content="JODA — Brooklyn-based photographer. Weddings, couples, portraits, and editorial work. Booking now.">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="apple-mobile-web-app-title" content="JODA">
+
+  <!-- Open Graph -->
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="JODA Photography">
+  <meta property="og:description" content="Brooklyn-based photographer. Weddings, couples, portraits, editorial.">
+  <meta property="og:image" content="IMG_0802.JPG">
+  <meta property="og:url" content="https://joda.photography">
+
+  <!-- PWA -->
+  <link rel="manifest" href="manifest.json">
+  <!-- CUSTOMIZE: Replace icon paths with actual generated icons (see manifest.json for sizes needed) -->
+  <link rel="apple-touch-icon" href="icons/icon-192.png">
+
+  <title>JODA — Photography</title>
+
+  <!-- Fonts: Cormorant Garamond (headings) + Inter (body) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;1,300;1,400&family=Inter:wght@300;400;500&display=swap" rel="stylesheet">
+
+  <style>
+    /* =========================================================
+       DESIGN TOKENS
+    ========================================================= */
+    :root {
+      --bg:           #0d0c0b;
+      --surface:      #141210;
+      --surface-2:    #1b1916;
+      --surface-3:    #221f1b;
+      --gold:         #c9a96e;
+      --gold-light:   #e2c98a;
+      --gold-dim:     rgba(201,169,110,0.15);
+      --text:         #ece6dd;
+      --text-sub:     #a09488;
+      --text-muted:   #635b53;
+      --border:       rgba(201,169,110,0.12);
+      --border-light: rgba(255,255,255,0.06);
+
+      --serif: 'Cormorant Garamond', 'Palatino Linotype', Georgia, serif;
+      --sans:  'Inter', system-ui, -apple-system, sans-serif;
+
+      --nav-h: 70px;
+      --ease:  cubic-bezier(0.25, 0.46, 0.45, 0.94);
+    }
+
+    /* =========================================================
+       RESET
+    ========================================================= */
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; -webkit-text-size-adjust: 100%; }
+    body {
+      background: var(--bg);
+      color: var(--text);
+      font-family: var(--sans);
+      font-weight: 300;
+      line-height: 1.6;
+      overflow-x: hidden;
+    }
+    img  { display: block; max-width: 100%; height: auto; }
+    a    { color: inherit; text-decoration: none; }
+    button { cursor: pointer; border: none; background: none; font: inherit; color: inherit; }
+    ul   { list-style: none; }
+
+    /* =========================================================
+       SCROLLBAR
+    ========================================================= */
+    ::-webkit-scrollbar { width: 3px; }
+    ::-webkit-scrollbar-track { background: var(--bg); }
+    ::-webkit-scrollbar-thumb { background: var(--gold); border-radius: 2px; }
+
+    /* =========================================================
+       NAVIGATION
+    ========================================================= */
+    .nav {
+      position: fixed;
+      inset: 0 0 auto 0;
+      z-index: 900;
+      height: var(--nav-h);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0 48px;
+      transition: background 0.5s var(--ease), border-color 0.5s;
+      border-bottom: 1px solid transparent;
+    }
+    .nav.scrolled {
+      background: rgba(13,12,11,0.9);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      border-bottom-color: var(--border);
+    }
+
+    .nav-logo {
+      font-family: var(--serif);
+      font-size: 1.7rem;
+      font-weight: 300;
+      letter-spacing: 0.4em;
+      text-transform: uppercase;
+      color: var(--gold-light);
+      flex-shrink: 0;
+    }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 36px;
+    }
+    .nav-links a {
+      font-size: 0.65rem;
+      font-weight: 400;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: var(--text-sub);
+      transition: color 0.25s;
+      position: relative;
+    }
+    .nav-links a::after {
+      content: '';
+      position: absolute;
+      bottom: -3px; left: 0; right: 0;
+      height: 1px;
+      background: var(--gold);
+      transform: scaleX(0);
+      transition: transform 0.3s var(--ease);
+    }
+    .nav-links a:hover { color: var(--gold-light); }
+    .nav-links a:hover::after { transform: scaleX(1); }
+    .nav-links .nav-soon {
+      color: var(--text-muted);
+      opacity: 0.55;
+      pointer-events: auto;
+    }
+    .nav-links .nav-soon:hover { color: var(--text-muted); opacity: 0.7; }
+    .nav-links .nav-soon::after { display: none; }
+
+    /* Hamburger */
+    .nav-hamburger {
+      display: none;
+      flex-direction: column;
+      justify-content: center;
+      gap: 6px;
+      width: 32px;
+      height: 32px;
+      padding: 4px;
+    }
+    .nav-hamburger span {
+      display: block;
+      height: 1px;
+      background: var(--text);
+      transition: transform 0.4s var(--ease), opacity 0.3s;
+    }
+    .nav-hamburger.open span:nth-child(1) { transform: rotate(45deg) translate(5px, 5px); }
+    .nav-hamburger.open span:nth-child(2) { opacity: 0; transform: scaleX(0); }
+    .nav-hamburger.open span:nth-child(3) { transform: rotate(-45deg) translate(5px, -5px); }
+
+    /* Mobile overlay */
+    .nav-mobile {
+      position: fixed;
+      inset: 0;
+      z-index: 899;
+      background: var(--bg);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 44px;
+      transform: translateX(100%);
+      transition: transform 0.55s cubic-bezier(0.77,0,0.18,1);
+    }
+    .nav-mobile.open { transform: translateX(0); }
+    .nav-mobile a {
+      font-family: var(--serif);
+      font-size: clamp(2rem, 8vw, 3rem);
+      font-weight: 300;
+      letter-spacing: 0.08em;
+      color: var(--text);
+      transition: color 0.25s;
+    }
+    .nav-mobile a:hover { color: var(--gold); }
+    .nav-mobile .nav-soon-m {
+      font-family: var(--sans);
+      font-size: 0.7rem;
+      letter-spacing: 0.25em;
+      text-transform: uppercase;
+      color: var(--text-muted);
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+    .nav-mobile .nav-soon-m::after {
+      content: 'SOON';
+      font-size: 0.55rem;
+      letter-spacing: 0.15em;
+      color: var(--gold);
+      border: 1px solid rgba(201,169,110,0.4);
+      padding: 2px 8px;
+      border-radius: 2px;
+    }
+
+    /* =========================================================
+       HERO
+    ========================================================= */
+    .hero {
+      position: relative;
+      height: 100dvh;
+      min-height: 580px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+    }
+    .hero-bg {
+      position: absolute;
+      inset: 0;
+      /* CUSTOMIZE: Replace IMG_0438.JPG with any image you'd like as the hero */
+      background-image: url('IMG_0438.JPG');
+      background-size: cover;
+      background-position: center 40%;
+      transform: scale(1.06);
+      will-change: transform;
+      transition: transform 10s ease-out;
+    }
+    .hero-bg.loaded { transform: scale(1); }
+    .hero-overlay {
+      position: absolute;
+      inset: 0;
+      background:
+        linear-gradient(to bottom,
+          rgba(13,12,11,0.4)  0%,
+          rgba(13,12,11,0.1) 35%,
+          rgba(13,12,11,0.55) 65%,
+          rgba(13,12,11,0.93) 100%),
+        linear-gradient(to right,
+          rgba(13,12,11,0.45) 0%,
+          transparent 60%);
+    }
+    .hero-content {
+      position: relative;
+      z-index: 2;
+      text-align: center;
+      padding: 0 24px;
+    }
+    .hero-wordmark {
+      font-family: var(--serif);
+      font-size: clamp(5.5rem, 20vw, 15rem);
+      font-weight: 300;
+      letter-spacing: 0.4em;
+      line-height: 1;
+      text-transform: uppercase;
+      color: var(--text);
+      margin-bottom: 28px;
+      opacity: 0;
+      transform: translateY(18px);
+      transition: opacity 1.4s var(--ease), transform 1.4s var(--ease);
+    }
+    .hero-wordmark.in { opacity: 1; transform: none; }
+    .hero-tagline {
+      font-family: var(--serif);
+      font-size: clamp(1rem, 2.4vw, 1.5rem);
+      font-weight: 300;
+      font-style: italic;
+      letter-spacing: 0.04em;
+      color: var(--gold-light);
+      opacity: 0;
+      transform: translateY(14px);
+      transition: opacity 1.2s var(--ease) 0.45s, transform 1.2s var(--ease) 0.45s;
+    }
+    .hero-tagline.in { opacity: 1; transform: none; }
+    .hero-location {
+      margin-top: 18px;
+      font-size: 0.6rem;
+      letter-spacing: 0.35em;
+      text-transform: uppercase;
+      color: var(--text-muted);
+      opacity: 0;
+      transition: opacity 1s 0.9s;
+    }
+    .hero-location.in { opacity: 1; }
+    .hero-scroll {
+      position: absolute;
+      bottom: 32px;
+      left: 50%;
+      transform: translateX(-50%);
+      z-index: 2;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 10px;
+      cursor: pointer;
+      opacity: 0;
+      transition: opacity 1s 1.5s;
+    }
+    .hero-scroll.in { opacity: 1; }
+    .hero-scroll-label {
+      font-size: 0.58rem;
+      letter-spacing: 0.35em;
+      text-transform: uppercase;
+      color: var(--text-muted);
+    }
+    .hero-scroll-line {
+      width: 1px;
+      height: 44px;
+      background: linear-gradient(to bottom, var(--gold), transparent);
+      animation: linePulse 2.2s ease-in-out infinite;
+    }
+    @keyframes linePulse {
+      0%, 100% { opacity: 0.25; transform: scaleY(0.9) translateY(0); }
+      50%       { opacity: 1;    transform: scaleY(1.05) translateY(3px); }
+    }
+
+    /* =========================================================
+       SECTION BASE
+    ========================================================= */
+    .section { padding: 120px 48px; }
+    .section-inner { max-width: 1280px; margin: 0 auto; }
+
+    .label {
+      display: inline-flex;
+      align-items: center;
+      gap: 14px;
+      font-size: 0.62rem;
+      font-weight: 400;
+      letter-spacing: 0.3em;
+      text-transform: uppercase;
+      color: var(--gold);
+      margin-bottom: 18px;
+    }
+    .label::before {
+      content: '';
+      display: block;
+      width: 28px;
+      height: 1px;
+      background: var(--gold);
+    }
+    .section-title {
+      font-family: var(--serif);
+      font-size: clamp(2.6rem, 5.5vw, 4.5rem);
+      font-weight: 300;
+      line-height: 1.08;
+      letter-spacing: 0.01em;
+    }
+
+    /* Scroll-reveal */
+    .reveal {
+      opacity: 0;
+      transform: translateY(28px);
+      transition: opacity 0.85s var(--ease), transform 0.85s var(--ease);
+    }
+    .reveal.in { opacity: 1; transform: none; }
+    .reveal-d1 { transition-delay: 0.1s; }
+    .reveal-d2 { transition-delay: 0.2s; }
+    .reveal-d3 { transition-delay: 0.3s; }
+    .reveal-d4 { transition-delay: 0.4s; }
+
+    /* =========================================================
+       WORK / GALLERY
+    ========================================================= */
+    #work { padding-top: 100px; }
+
+    .work-header {
+      padding: 0 48px;
+      margin-bottom: 56px;
+    }
+    .gallery-filters {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 36px;
+    }
+    .filter-btn {
+      font-family: var(--sans);
+      font-size: 0.62rem;
+      font-weight: 400;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: var(--text-muted);
+      padding: 10px 22px;
+      border: 1px solid var(--border-light);
+      border-radius: 1px;
+      transition: color 0.25s, background 0.25s, border-color 0.25s;
+    }
+    .filter-btn:hover { color: var(--text); border-color: rgba(255,255,255,0.15); }
+    .filter-btn.active {
+      color: var(--bg);
+      background: var(--gold);
+      border-color: var(--gold);
+    }
+
+    /* Masonry */
+    .gallery-grid {
+      padding: 0 24px;
+      columns: 3 280px;
+      column-gap: 10px;
+    }
+    .gallery-item {
+      break-inside: avoid;
+      margin-bottom: 10px;
+      overflow: hidden;
+      cursor: pointer;
+      position: relative;
+      opacity: 0;
+      transform: translateY(16px);
+      transition: opacity 0.5s var(--ease), transform 0.5s var(--ease);
+    }
+    .gallery-item.in { opacity: 1; transform: none; }
+    .gallery-item img {
+      width: 100%;
+      display: block;
+      transition: transform 0.65s var(--ease), filter 0.4s;
+      filter: brightness(0.94);
+    }
+    .gallery-item:hover img {
+      transform: scale(1.04);
+      filter: brightness(1);
+    }
+    .gallery-item-overlay {
+      position: absolute;
+      inset: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: rgba(13,12,11,0);
+      transition: background 0.35s;
+    }
+    .gallery-item:hover .gallery-item-overlay { background: rgba(13,12,11,0.22); }
+    .expand-icon {
+      width: 42px;
+      height: 42px;
+      border: 1px solid rgba(255,255,255,0.55);
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      opacity: 0;
+      transform: scale(0.75);
+      transition: opacity 0.3s, transform 0.3s;
+    }
+    .gallery-item:hover .expand-icon { opacity: 1; transform: scale(1); }
+    .expand-icon svg { width: 15px; height: 15px; stroke: white; fill: none; stroke-width: 1.5; }
+
+    /* Empty state */
+    .gallery-empty {
+      display: none;
+      grid-column: 1/-1;
+      padding: 80px 48px;
+      text-align: center;
+    }
+    .gallery-empty.show { display: block; }
+    .gallery-empty p {
+      font-family: var(--serif);
+      font-size: 1.5rem;
+      font-weight: 300;
+      font-style: italic;
+      color: var(--text-muted);
+    }
+    .gallery-empty span {
+      display: block;
+      margin-top: 12px;
+      font-size: 0.65rem;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: var(--text-muted);
+      opacity: 0.5;
+    }
+
+    /* =========================================================
+       LIGHTBOX
+    ========================================================= */
+    .lightbox {
+      position: fixed;
+      inset: 0;
+      z-index: 1000;
+      background: rgba(5,4,4,0.97);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.35s;
+    }
+    .lightbox.open { opacity: 1; pointer-events: all; }
+    .lb-img-wrap {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      max-width: 90vw;
+      max-height: 90vh;
+    }
+    .lb-img {
+      max-width: min(88vw, calc(88vh * 1.2));
+      max-height: 88vh;
+      width: auto;
+      height: auto;
+      object-fit: contain;
+      transform: scale(0.96);
+      transition: transform 0.35s var(--ease), opacity 0.2s;
+    }
+    .lightbox.open .lb-img { transform: scale(1); }
+    .lb-btn {
+      position: absolute;
+      width: 46px;
+      height: 46px;
+      border: 1px solid rgba(255,255,255,0.14);
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: border-color 0.25s, background 0.25s;
+      font-size: 1rem;
+    }
+    .lb-btn:hover { border-color: var(--gold); background: rgba(201,169,110,0.08); }
+    .lb-close { top: 22px; right: 22px; font-size: 1.3rem; line-height: 1; }
+    .lb-prev  { left: 18px; top: 50%; transform: translateY(-50%); }
+    .lb-next  { right: 18px; top: 50%; transform: translateY(-50%); }
+    .lb-counter {
+      position: absolute;
+      bottom: 20px;
+      left: 50%;
+      transform: translateX(-50%);
+      font-size: 0.6rem;
+      letter-spacing: 0.2em;
+      color: rgba(255,255,255,0.3);
+    }
+
+    /* =========================================================
+       ABOUT
+    ========================================================= */
+    #about .section-inner {
+      display: grid;
+      grid-template-columns: 1fr 1.15fr;
+      gap: 100px;
+      align-items: center;
+    }
+    .about-img-wrap {
+      position: relative;
+    }
+    .about-img-wrap::before {
+      content: '';
+      position: absolute;
+      top: -18px; left: -18px;
+      right: 18px; bottom: 18px;
+      border: 1px solid var(--border);
+      pointer-events: none;
+      z-index: 0;
+    }
+    .about-img-wrap img {
+      position: relative;
+      z-index: 1;
+      width: 100%;
+      aspect-ratio: 3/4;
+      object-fit: cover;
+      object-position: center top;
+    }
+    .about-text { }
+    .about-statement {
+      font-family: var(--serif);
+      font-size: clamp(1.5rem, 2.8vw, 2.25rem);
+      font-weight: 300;
+      line-height: 1.35;
+      margin: 18px 0 30px;
+    }
+    .about-body {
+      font-size: 0.875rem;
+      line-height: 1.85;
+      color: var(--text-sub);
+      margin-bottom: 14px;
+    }
+    .about-stats {
+      display: flex;
+      gap: 44px;
+      margin-top: 44px;
+      padding-top: 36px;
+      border-top: 1px solid var(--border);
+    }
+    .stat-num {
+      font-family: var(--serif);
+      font-size: 2.8rem;
+      font-weight: 300;
+      color: var(--gold);
+      line-height: 1;
+      display: block;
+    }
+    .stat-label {
+      font-size: 0.58rem;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: var(--text-muted);
+      margin-top: 5px;
+      display: block;
+    }
+
+    /* =========================================================
+       PACKAGES
+    ========================================================= */
+    #packages { background: var(--surface); }
+    .packages-header {
+      text-align: center;
+      max-width: 640px;
+      margin: 0 auto 80px;
+    }
+    .packages-header .label { justify-content: center; }
+    .packages-header .label::before { display: none; }
+    .packages-header .section-title { margin-bottom: 18px; }
+    .packages-header .intro {
+      font-size: 0.85rem;
+      line-height: 1.8;
+      color: var(--text-sub);
+    }
+
+    .packages-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 1px;
+      background: var(--border-light);
+    }
+    .pkg-card {
+      background: var(--surface-2);
+      padding: 48px 36px 40px;
+      display: flex;
+      flex-direction: column;
+      gap: 18px;
+      position: relative;
+      overflow: hidden;
+      transition: background 0.3s;
+    }
+    .pkg-card::after {
+      content: '';
+      position: absolute;
+      top: 0; left: 0; right: 0;
+      height: 2px;
+      background: var(--gold);
+      transform: scaleX(0);
+      transform-origin: left;
+      transition: transform 0.4s var(--ease);
+    }
+    .pkg-card:hover { background: var(--surface-3); }
+    .pkg-card:hover::after { transform: scaleX(1); }
+    .pkg-num {
+      font-size: 0.62rem;
+      letter-spacing: 0.3em;
+      text-transform: uppercase;
+      color: var(--gold);
+    }
+    .pkg-name {
+      font-family: var(--serif);
+      font-size: 1.9rem;
+      font-weight: 300;
+      line-height: 1.1;
+    }
+    .pkg-desc {
+      font-size: 0.82rem;
+      line-height: 1.8;
+      color: var(--text-sub);
+      flex: 1;
+    }
+    .pkg-includes {
+      display: flex;
+      flex-direction: column;
+      gap: 9px;
+      margin-top: 4px;
+    }
+    .pkg-includes li {
+      font-size: 0.76rem;
+      color: var(--text-muted);
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+      line-height: 1.5;
+    }
+    .pkg-includes li::before {
+      content: '—';
+      color: var(--gold);
+      flex-shrink: 0;
+      opacity: 0.6;
+    }
+    .pkg-note {
+      font-size: 0.7rem;
+      font-style: italic;
+      color: var(--text-muted);
+      padding-top: 16px;
+      border-top: 1px solid var(--border);
+      line-height: 1.65;
+    }
+    .pkg-cta {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      font-size: 0.68rem;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: var(--gold);
+      transition: gap 0.3s;
+      margin-top: 6px;
+    }
+    .pkg-cta:hover { gap: 16px; }
+    .pkg-cta::after { content: '→'; }
+
+    .packages-note {
+      text-align: center;
+      margin-top: 64px;
+      font-family: var(--serif);
+      font-size: clamp(1rem, 2vw, 1.25rem);
+      font-style: italic;
+      color: var(--text-muted);
+      max-width: 520px;
+      margin-left: auto;
+      margin-right: auto;
+      line-height: 1.7;
+    }
+
+    /* =========================================================
+       CONTACT
+    ========================================================= */
+    #contact .section-inner { max-width: 860px; }
+    .contact-intro {
+      font-family: var(--serif);
+      font-size: clamp(1.05rem, 2.2vw, 1.45rem);
+      font-weight: 300;
+      line-height: 1.65;
+      color: var(--text-sub);
+      margin-top: 24px;
+      margin-bottom: 60px;
+      max-width: 560px;
+    }
+    .contact-form { display: grid; gap: 28px; }
+    .form-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 24px;
+    }
+    .field { display: flex; flex-direction: column; gap: 9px; }
+    .field label {
+      font-size: 0.6rem;
+      letter-spacing: 0.28em;
+      text-transform: uppercase;
+      color: var(--text-muted);
+    }
+    .field input,
+    .field textarea,
+    .field select {
+      background: transparent;
+      border: none;
+      border-bottom: 1px solid rgba(255,255,255,0.09);
+      padding: 11px 0;
+      font-family: var(--sans);
+      font-size: 0.88rem;
+      font-weight: 300;
+      color: var(--text);
+      outline: none;
+      width: 100%;
+      transition: border-color 0.3s;
+      -webkit-appearance: none;
+      appearance: none;
+      border-radius: 0;
+    }
+    .field input:focus,
+    .field textarea:focus,
+    .field select:focus { border-bottom-color: var(--gold); }
+    .field textarea { resize: none; min-height: 110px; line-height: 1.65; }
+    .field input::placeholder,
+    .field textarea::placeholder { color: var(--text-muted); }
+    .field select option { background: var(--surface-2); color: var(--text); }
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 14px;
+      padding: 15px 38px;
+      border: 1px solid var(--gold);
+      color: var(--gold);
+      font-family: var(--sans);
+      font-size: 0.68rem;
+      letter-spacing: 0.22em;
+      text-transform: uppercase;
+      transition: background 0.3s, color 0.3s;
+    }
+    .btn:hover { background: var(--gold); color: var(--bg); }
+    .btn::after { content: '→'; }
+    .form-success {
+      display: none;
+      padding: 48px 0;
+      text-align: center;
+    }
+    .form-success.show { display: block; }
+    .form-success h3 {
+      font-family: var(--serif);
+      font-size: 2.2rem;
+      font-weight: 300;
+      color: var(--gold);
+      margin-bottom: 12px;
+    }
+    .form-success p { font-size: 0.88rem; color: var(--text-sub); }
+    .contact-closing {
+      display: flex;
+      align-items: flex-start;
+      gap: 64px;
+      margin-top: 80px;
+      padding-top: 56px;
+      border-top: 1px solid var(--border);
+    }
+    .closing-text {
+      font-family: var(--serif);
+      font-size: clamp(0.95rem, 1.8vw, 1.15rem);
+      font-style: italic;
+      color: var(--text-muted);
+      line-height: 1.75;
+      flex: 1;
+    }
+    .closing-links {
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+      flex-shrink: 0;
+    }
+    .closing-link {
+      font-size: 0.62rem;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: var(--text-muted);
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      transition: color 0.25s;
+    }
+    .closing-link::before {
+      content: '';
+      width: 22px;
+      height: 1px;
+      background: currentColor;
+      flex-shrink: 0;
+      transition: width 0.3s;
+    }
+    .closing-link:hover { color: var(--gold); }
+    .closing-link:hover::before { width: 36px; }
+
+    /* =========================================================
+       COMING SOON STUBS
+    ========================================================= */
+    .stub {
+      padding: 64px 48px;
+      border-top: 1px solid var(--border);
+    }
+    .stub-inner {
+      max-width: 1280px;
+      margin: 0 auto;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 40px;
+    }
+    .stub-left { display: flex; align-items: center; gap: 24px; }
+    .stub-title {
+      font-family: var(--serif);
+      font-size: clamp(1.4rem, 3vw, 2.2rem);
+      font-weight: 300;
+      color: var(--text-muted);
+    }
+    .soon-badge {
+      font-size: 0.58rem;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      color: var(--gold);
+      border: 1px solid rgba(201,169,110,0.35);
+      padding: 4px 10px;
+      opacity: 0.6;
+      white-space: nowrap;
+    }
+    .stub-desc {
+      font-size: 0.8rem;
+      color: var(--text-muted);
+      max-width: 380px;
+      line-height: 1.75;
+    }
+
+    /* =========================================================
+       FOOTER
+    ========================================================= */
+    footer {
+      padding: 52px 48px 40px;
+      border-top: 1px solid var(--border);
+      display: grid;
+      grid-template-columns: auto 1fr auto;
+      align-items: center;
+      gap: 40px;
+    }
+    .footer-logo {
+      font-family: var(--serif);
+      font-size: 1.4rem;
+      font-weight: 300;
+      letter-spacing: 0.4em;
+      text-transform: uppercase;
+      color: var(--text-muted);
+      opacity: 0.5;
+    }
+    .footer-nav {
+      display: flex;
+      justify-content: center;
+      gap: 32px;
+    }
+    .footer-nav a {
+      font-size: 0.6rem;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: var(--text-muted);
+      transition: color 0.25s;
+    }
+    .footer-nav a:hover { color: var(--gold); }
+    .footer-copy {
+      text-align: right;
+      font-size: 0.6rem;
+      letter-spacing: 0.05em;
+      color: var(--text-muted);
+      opacity: 0.4;
+      line-height: 1.7;
+    }
+
+    /* =========================================================
+       RESPONSIVE
+    ========================================================= */
+    @media (max-width: 1100px) {
+      .packages-grid { grid-template-columns: repeat(2, 1fr); }
+    }
+    @media (max-width: 960px) {
+      #about .section-inner { grid-template-columns: 1fr; gap: 64px; }
+      .about-img-wrap { max-width: 460px; }
+    }
+    @media (max-width: 768px) {
+      :root { --nav-h: 60px; }
+      .nav { padding: 0 24px; }
+      .nav-links { display: none; }
+      .nav-hamburger { display: flex; }
+      .section { padding: 80px 24px; }
+      .work-header { padding: 0 24px; }
+      .gallery-grid { padding: 0 16px; columns: 2 140px; column-gap: 8px; }
+      .gallery-item { margin-bottom: 8px; }
+      .form-row { grid-template-columns: 1fr; }
+      footer { grid-template-columns: 1fr; text-align: center; }
+      .footer-nav { flex-wrap: wrap; }
+      .footer-copy { text-align: center; }
+      .contact-closing { flex-direction: column; gap: 36px; }
+      .stub-inner { flex-direction: column; align-items: flex-start; }
+      .packages-grid { grid-template-columns: 1fr; }
+      .about-stats { gap: 28px; }
+    }
+    @media (max-width: 480px) {
+      .gallery-grid { columns: 2 110px; column-gap: 6px; }
+      .gallery-item { margin-bottom: 6px; }
+      .hero-wordmark { letter-spacing: 0.25em; }
+      .pkg-card { padding: 36px 24px; }
+      .lb-prev { left: 8px; }
+      .lb-next { right: 8px; }
+    }
+  </style>
+</head>
+<body>
+
+<!-- ==============================================================
+     NAVIGATION
+============================================================== -->
+<nav class="nav" id="nav">
+  <a href="#" class="nav-logo">JODA</a>
+  <div class="nav-links">
+    <a href="#work">Work</a>
+    <a href="#about">About</a>
+    <a href="#packages">Packages</a>
+    <a href="#contact">Contact</a>
+    <a href="#film"    class="nav-soon">Film</a>
+    <a href="#presets" class="nav-soon">Presets</a>
+    <a href="#gear"    class="nav-soon">Gear</a>
+  </div>
+  <button class="nav-hamburger" id="navHamburger" aria-label="Open menu">
+    <span></span><span></span><span></span>
+  </button>
+</nav>
+
+<div class="nav-mobile" id="navMobile">
+  <a href="#work"     class="nav-m-link">Work</a>
+  <a href="#about"    class="nav-m-link">About</a>
+  <a href="#packages" class="nav-m-link">Packages</a>
+  <a href="#contact"  class="nav-m-link">Contact</a>
+  <span class="nav-soon-m nav-m-link">Film</span>
+  <span class="nav-soon-m nav-m-link">Presets</span>
+  <span class="nav-soon-m nav-m-link">Gear</span>
+</div>
+
+<!-- ==============================================================
+     HERO
+============================================================== -->
+<section class="hero" id="hero">
+  <!-- CUSTOMIZE: Change the background-image in .hero-bg (CSS above) to any image you prefer -->
+  <div class="hero-bg" id="heroBg"></div>
+  <div class="hero-overlay"></div>
+  <div class="hero-content">
+    <h1 class="hero-wordmark" id="heroWm">JODA</h1>
+    <!-- CUSTOMIZE: Update this single tagline — it's the first thing people read -->
+    <p class="hero-tagline" id="heroTag">Every frame is a decision.</p>
+    <p class="hero-location" id="heroLoc">Brooklyn, New York</p>
+  </div>
+  <button class="hero-scroll" id="heroScroll"
+          onclick="document.getElementById('work').scrollIntoView({behavior:'smooth'})"
+          aria-label="Scroll to work">
+    <span class="hero-scroll-label">Scroll</span>
+    <div class="hero-scroll-line"></div>
+  </button>
+</section>
+
+<!-- ==============================================================
+     WORK / GALLERY
+============================================================== -->
+<section id="work">
+  <div class="work-header reveal">
+    <div class="label">Selected Work</div>
+    <h2 class="section-title">The Work</h2>
+    <div class="gallery-filters" id="galleryFilters">
+      <button class="filter-btn active" data-filter="all">All</button>
+      <button class="filter-btn" data-filter="weddings">Weddings</button>
+      <button class="filter-btn" data-filter="couples">Couples</button>
+      <button class="filter-btn" data-filter="portraits">Portraits</button>
+      <button class="filter-btn" data-filter="street">Street</button>
+    </div>
+  </div>
+  <div class="gallery-grid" id="galleryGrid"></div>
+  <div class="gallery-empty" id="galleryEmpty">
+    <p>Street work is on its way.</p>
+    <span>Check back soon</span>
+  </div>
+</section>
+
+<!-- Lightbox -->
+<div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-label="Image viewer">
+  <button class="lb-btn lb-close" id="lbClose" aria-label="Close">&#215;</button>
+  <button class="lb-btn lb-prev"  id="lbPrev"  aria-label="Previous">&#8592;</button>
+  <div class="lb-img-wrap">
+    <img class="lb-img" id="lbImg" src="" alt="">
+  </div>
+  <button class="lb-btn lb-next"  id="lbNext"  aria-label="Next">&#8594;</button>
+  <div class="lb-counter" id="lbCounter"></div>
+</div>
+
+<!-- ==============================================================
+     ABOUT
+============================================================== -->
+<section class="section" id="about">
+  <div class="section-inner">
+    <div class="about-img-wrap reveal">
+      <!--
+        CUSTOMIZE: Replace this image with a photo of Jay.
+        Any portrait that feels like "behind the camera" works well here.
+        Current image is used as a representative editorial stand-in.
+      -->
+      <img src="IMG_0380.JPG" alt="JODA — Jay, photographer" loading="lazy">
+    </div>
+    <div class="about-text">
+      <div class="label reveal">The Photographer</div>
+      <!--
+        CUSTOMIZE: Update the statement and body copy below with Jay's own words.
+        The tone should be: confident, specific, direct — not biographical.
+      -->
+      <h2 class="about-statement reveal">
+        I don't shoot what's<br>in front of me.<br>
+        I shoot what's<br>underneath it.
+      </h2>
+      <p class="about-body reveal reveal-d1">
+        I'm Jay — a Brooklyn-based photographer working across weddings,
+        couples sessions, portraits, and editorial. My approach doesn't
+        change based on the subject: slow down, look for what isn't
+        performing, and stay ready for the moment just before the moment.
+      </p>
+      <p class="about-body reveal reveal-d2">
+        I shoot weddings the way I shoot everything else — with intention,
+        without interrupting. Whether it's a ceremony in Prospect Park or
+        a studio session in Bed-Stuy, I bring the same eye. What I make
+        isn't documentation. It's direction.
+      </p>
+      <div class="about-stats reveal reveal-d3">
+        <!-- CUSTOMIZE: Update these numbers to reflect Jay's actual experience -->
+        <div>
+          <span class="stat-num">6+</span>
+          <span class="stat-label">Years</span>
+        </div>
+        <div>
+          <span class="stat-num">80+</span>
+          <span class="stat-label">Weddings</span>
+        </div>
+        <div>
+          <span class="stat-num">NYC</span>
+          <span class="stat-label">Based</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ==============================================================
+     PACKAGES
+============================================================== -->
+<section class="section" id="packages">
+  <div class="section-inner">
+    <div class="packages-header reveal">
+      <div class="label">Work With Me</div>
+      <h2 class="section-title">Ways We Can<br>Work Together</h2>
+      <p class="intro">
+        These aren't packages — they're starting points.
+        Pricing is discussed personally, because every project is different.
+        If something here resonates, reach out. We'll build from there.
+      </p>
+    </div>
+
+    <div class="packages-grid">
+
+      <!-- WEDDINGS -->
+      <div class="pkg-card reveal">
+        <div class="pkg-num">01</div>
+        <h3 class="pkg-name">Weddings</h3>
+        <p class="pkg-desc">
+          Full-day or partial coverage, shot with presence and without
+          interruption. I work primarily solo — quiet, intentional, never
+          in the way. For larger weddings, I can bring a trusted second
+          shooter. I'm not looking for the catalogue shot. I'm looking
+          for the real thing.
+        </p>
+        <ul class="pkg-includes">
+          <li>Full or half-day coverage</li>
+          <li>Getting-ready through reception</li>
+          <li>Edited gallery delivered in 4–6 weeks</li>
+          <li>Second shooter available for larger events</li>
+          <li>Private online gallery + full download rights</li>
+        </ul>
+        <p class="pkg-note">
+          Rates are based on date, hours, and location.
+          Destination weddings welcomed — let's talk.
+        </p>
+        <a href="#contact" class="pkg-cta">Let's Talk</a>
+      </div>
+
+      <!-- COUPLES -->
+      <div class="pkg-card reveal reveal-d1">
+        <div class="pkg-num">02</div>
+        <h3 class="pkg-name">Couples Sessions</h3>
+        <p class="pkg-desc">
+          Engagement sessions, anniversaries, or just two people
+          who want something honest to hang on a wall. I shoot with
+          you, not at you. We'll find a location that feels like yours —
+          not like a backdrop someone pinned to Pinterest.
+        </p>
+        <ul class="pkg-includes">
+          <li>1–3 hour sessions</li>
+          <li>Up to 2–3 locations</li>
+          <li>30–80+ edited selects</li>
+          <li>Print-ready, high-resolution files</li>
+        </ul>
+        <p class="pkg-note">
+          Golden hour and overcast days are both perfect.
+          I'll help you decide which fits your story.
+        </p>
+        <a href="#contact" class="pkg-cta">Let's Talk</a>
+      </div>
+
+      <!-- PORTRAITS -->
+      <div class="pkg-card reveal reveal-d2">
+        <div class="pkg-num">03</div>
+        <h3 class="pkg-name">Portrait Sessions</h3>
+        <p class="pkg-desc">
+          Studio or on-location portrait work for artists, creatives,
+          musicians, and anyone who's never felt like themselves in
+          a photograph. We fix that. Direction is included —
+          no prior experience in front of a camera required.
+        </p>
+        <ul class="pkg-includes">
+          <li>Studio or location sessions available</li>
+          <li>1–2 hours with 1–3 looks</li>
+          <li>15–50+ edited selects</li>
+          <li>Retouching included on selects</li>
+        </ul>
+        <p class="pkg-note">
+          I shoot people who don't usually like being photographed.
+          Especially them.
+        </p>
+        <a href="#contact" class="pkg-cta">Let's Talk</a>
+      </div>
+
+      <!-- EDITORIAL / COMMERCIAL -->
+      <div class="pkg-card reveal reveal-d3">
+        <div class="pkg-num">04</div>
+        <h3 class="pkg-name">Editorial &amp; Commercial</h3>
+        <p class="pkg-desc">
+          Brand campaigns, lookbooks, album artwork, magazine work.
+          If you have a vision, I'll help you build it. If you don't,
+          I'll help you find one. Available for ongoing partnerships
+          and one-off commissions.
+        </p>
+        <ul class="pkg-includes">
+          <li>Concept development available</li>
+          <li>Half-day and full-day rates</li>
+          <li>Licensing options discussed per project</li>
+          <li>Production coordination available</li>
+        </ul>
+        <p class="pkg-note">
+          Available for campaigns, music projects, brand identities,
+          and editorial publications.
+        </p>
+        <a href="#contact" class="pkg-cta">Let's Talk</a>
+      </div>
+
+    </div>
+
+    <!-- CUSTOMIZE: Update this quote to match Jay's voice -->
+    <p class="packages-note reveal">
+      "Pricing is based on what it actually takes to do the work right —
+      not a number from a template. If budget is a question, say so.
+      We'll figure it out."
+    </p>
+  </div>
+</section>
+
+<!-- ==============================================================
+     CONTACT
+============================================================== -->
+<section class="section" id="contact">
+  <div class="section-inner">
+    <div class="label reveal">Start a Conversation</div>
+    <h2 class="section-title reveal">Let's Make<br>Something.</h2>
+    <p class="contact-intro reveal">
+      Tell me what you're thinking — a date, an idea, a feeling.
+      Any of it is enough to start. I read every message personally
+      and usually respond within 48 hours.
+    </p>
+
+    <!--
+      CUSTOMIZE: Formspree setup
+      1. Go to formspree.io and create a free account
+      2. Create a new form — you'll get an endpoint like https://formspree.io/f/abcdefgh
+      3. Replace "YOUR_FORM_ID" in the action attribute below with your actual form ID
+
+      Until configured, the form will fall back to a mailto: link.
+      CUSTOMIZE: Replace jay@joda.photography with Jay's actual email address.
+    -->
+    <form class="contact-form" id="contactForm"
+          action="https://formspree.io/f/YOUR_FORM_ID"
+          method="POST">
+
+      <div class="form-row">
+        <div class="field reveal">
+          <label for="name">Your Name</label>
+          <input type="text" id="name" name="name"
+                 placeholder="First &amp; last" required>
+        </div>
+        <div class="field reveal reveal-d1">
+          <label for="email">Email Address</label>
+          <input type="email" id="email" name="email"
+                 placeholder="you@email.com" required>
+        </div>
+      </div>
+
+      <div class="form-row">
+        <div class="field reveal">
+          <label for="type">Type of Work</label>
+          <select id="type" name="type">
+            <option value="">What are you thinking?</option>
+            <option value="wedding">Wedding</option>
+            <option value="couples">Couples Session</option>
+            <option value="portrait">Portrait Session</option>
+            <option value="editorial">Editorial / Commercial</option>
+            <option value="other">Something else</option>
+          </select>
+        </div>
+        <div class="field reveal reveal-d1">
+          <label for="date">Date in Mind (Optional)</label>
+          <input type="text" id="date" name="date"
+                 placeholder="Month / Year or specific date">
+        </div>
+      </div>
+
+      <div class="field reveal">
+        <label for="message">What's on Your Mind</label>
+        <textarea id="message" name="message"
+                  placeholder="Tell me what you're envisioning..." required></textarea>
+      </div>
+
+      <div class="reveal">
+        <button type="submit" class="btn">Send It</button>
+      </div>
+
+    </form>
+
+    <div class="form-success" id="formSuccess">
+      <h3>Got it.</h3>
+      <p>Thanks for reaching out — I'll be in touch within 48 hours.</p>
+    </div>
+
+    <div class="contact-closing reveal">
+      <!-- CUSTOMIZE: Update this closing line if desired -->
+      <p class="closing-text">
+        Photography is a conversation between two people.<br>
+        I'd like to start one with you.
+      </p>
+      <div class="closing-links">
+        <!-- CUSTOMIZE: Update Instagram handle and email address -->
+        <a href="https://instagram.com/joda.photography"
+           target="_blank" rel="noopener noreferrer"
+           class="closing-link">Instagram</a>
+        <a href="mailto:jay@joda.photography"
+           class="closing-link">Email Directly</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ==============================================================
+     COMING SOON — FILM / VIDEO
+============================================================== -->
+<div id="film" class="stub">
+  <div class="stub-inner">
+    <div class="stub-left">
+      <h3 class="stub-title">Film &amp; Video</h3>
+      <span class="soon-badge">Coming Soon</span>
+    </div>
+    <p class="stub-desc">
+      Motion work — wedding films, short-form narratives, and visual storytelling
+      that lives past the still frame. Something is being built here.
+    </p>
+  </div>
+</div>
+
+<!-- COMING SOON — PRESETS & TOOLS -->
+<div id="presets" class="stub">
+  <div class="stub-inner">
+    <div class="stub-left">
+      <h3 class="stub-title">Presets &amp; Tools</h3>
+      <span class="soon-badge">Coming Soon</span>
+    </div>
+    <p class="stub-desc">
+      Lightroom presets, editing workflows, and resources for photographers
+      and videographers who want to work the way I do.
+      No fluff, no presets-that-look-like-other-presets.
+    </p>
+  </div>
+</div>
+
+<!-- COMING SOON — GEAR & TECH -->
+<div id="gear" class="stub">
+  <div class="stub-inner">
+    <div class="stub-left">
+      <h3 class="stub-title">Gear &amp; Tech</h3>
+      <span class="soon-badge">Coming Soon</span>
+    </div>
+    <p class="stub-desc">
+      Honest reviews, current setups, and real recommendations for gear
+      that actually gets used — not sponsored, not aspirational.
+    </p>
+  </div>
+</div>
+
+<!-- ==============================================================
+     FOOTER
+============================================================== -->
+<footer>
+  <div class="footer-logo">JODA</div>
+  <nav class="footer-nav">
+    <a href="#work">Work</a>
+    <a href="#about">About</a>
+    <a href="#packages">Packages</a>
+    <a href="#contact">Contact</a>
+  </nav>
+  <!-- CUSTOMIZE: Update the copyright year -->
+  <div class="footer-copy">
+    &copy; 2025 JODA Photography<br>Brooklyn, New York
+  </div>
+</footer>
+
+<!-- ==============================================================
+     JAVASCRIPT
+============================================================== -->
+<script>
+  /* ================================================================
+     GALLERY DATA
+     CUSTOMIZE: Reorder, add, or remove images. Categories:
+     'weddings' | 'couples' | 'portraits' | 'street'
+     Add new images as: { src: 'FILENAME.JPG', cat: 'category', alt: 'description' }
+  ================================================================ */
+  const GALLERY = [
+    // — Weddings —
+    { src: 'IMG_0802.JPG', cat: 'weddings',  alt: 'First kiss at the wedding ceremony' },
+    { src: 'IMG_0598.JPG', cat: 'weddings',  alt: 'Wedding couple at Bethesda Terrace' },
+    { src: 'IMG_0769.JPG', cat: 'weddings',  alt: 'Editorial wedding portrait at the columns' },
+    { src: 'IMG_0590.JPG', cat: 'weddings',  alt: 'Bride and groom, intimate close-up' },
+    { src: 'IMG_0770.JPG', cat: 'weddings',  alt: 'Wedding couple at the colonnade' },
+    { src: 'IMG_0591.JPG', cat: 'weddings',  alt: 'Wedding couple on stone steps' },
+    { src: 'IMG_0594.JPG', cat: 'weddings',  alt: 'Wedding portrait — holding hands on the steps' },
+    { src: 'IMG_0592.JPG', cat: 'weddings',  alt: 'Couple under the arches at Bethesda' },
+    { src: 'IMG_0595.JPG', cat: 'weddings',  alt: 'Wedding couple in the rain' },
+    { src: 'IMG_0721.JPG', cat: 'weddings',  alt: 'Detail: hands, wedding ring' },
+    { src: 'IMG_0772.JPG', cat: 'weddings',  alt: 'The proposal — ring box in hand' },
+    { src: 'IMG_0786.JPG', cat: 'weddings',  alt: 'Wedding ceremony, the first look' },
+
+    // — Couples —
+    { src: 'IMG_0438.JPG', cat: 'couples',   alt: 'Couple in red and blue light' },
+    { src: 'IMG_0434.JPG', cat: 'couples',   alt: 'Couple facing each other under city lights' },
+    { src: 'IMG_0459.JPG', cat: 'couples',   alt: 'Rooftop kiss at night' },
+
+    // — Portraits —
+    { src: 'IMG_0380.JPG', cat: 'portraits', alt: 'Monochromatic red portrait' },
+    { src: 'IMG_0279.JPG', cat: 'portraits', alt: 'Editorial portrait in white' },
+    { src: 'IMG_0176.JPG', cat: 'portraits', alt: 'Studio portrait — cool teal light' },
+    { src: 'IMG_0639.JPG', cat: 'portraits', alt: 'Editorial portrait, white ruffled top' },
+    { src: 'IMG_0716.JPG', cat: 'portraits', alt: 'Studio portrait with golden branches' },
+    { src: 'IMG_0101.JPG', cat: 'portraits', alt: 'Black and white — a hand reaching forward' },
+    { src: 'IMG_0107.JPG', cat: 'portraits', alt: 'Portrait against white backdrop, outdoors' },
+    { src: 'IMG_0376.JPG', cat: 'portraits', alt: 'Editorial — fabric, light, and stillness' },
+    { src: 'IMG_0444.JPG', cat: 'portraits', alt: 'Golden hour portrait, winter park' },
+
+    // — Street —
+    // CUSTOMIZE: Add street photography images here as:
+    // { src: 'YOUR_IMAGE.JPG', cat: 'street', alt: 'description' },
+  ];
+
+  /* ================================================================
+     NAV — SCROLL STATE
+  ================================================================ */
+  const nav = document.getElementById('nav');
+  window.addEventListener('scroll', () => {
+    nav.classList.toggle('scrolled', window.scrollY > 60);
+  }, { passive: true });
+
+  /* ================================================================
+     NAV — MOBILE TOGGLE
+  ================================================================ */
+  const burger   = document.getElementById('navHamburger');
+  const mobileNav = document.getElementById('navMobile');
+
+  burger.addEventListener('click', () => {
+    const isOpen = burger.classList.toggle('open');
+    mobileNav.classList.toggle('open', isOpen);
+    document.body.style.overflow = isOpen ? 'hidden' : '';
+  });
+
+  document.querySelectorAll('.nav-m-link').forEach(link => {
+    link.addEventListener('click', () => {
+      burger.classList.remove('open');
+      mobileNav.classList.remove('open');
+      document.body.style.overflow = '';
+    });
+  });
+
+  /* ================================================================
+     HERO — ENTRANCE ANIMATION
+  ================================================================ */
+  const heroBg = document.getElementById('heroBg');
+
+  function heroIn() {
+    heroBg.classList.add('loaded');
+    setTimeout(() => document.getElementById('heroWm').classList.add('in'),   150);
+    setTimeout(() => document.getElementById('heroTag').classList.add('in'),  550);
+    setTimeout(() => document.getElementById('heroLoc').classList.add('in'),  900);
+    setTimeout(() => document.getElementById('heroScroll').classList.add('in'), 1400);
+  }
+
+  if (document.readyState === 'complete') heroIn();
+  else window.addEventListener('load', heroIn);
+
+  /* ================================================================
+     HERO — PARALLAX ON SCROLL
+  ================================================================ */
+  window.addEventListener('scroll', () => {
+    const y = window.scrollY;
+    if (y < window.innerHeight) {
+      heroBg.style.transform = `scale(1) translateY(${y * 0.25}px)`;
+    }
+  }, { passive: true });
+
+  /* ================================================================
+     GALLERY — BUILD & FILTER
+  ================================================================ */
+  const grid        = document.getElementById('galleryGrid');
+  const emptyState  = document.getElementById('galleryEmpty');
+  let currentFilter = 'all';
+  let visibleImages = [];
+  let lightboxIdx   = 0;
+
+  function buildGallery(filter) {
+    currentFilter = filter;
+    visibleImages = filter === 'all'
+      ? [...GALLERY]
+      : GALLERY.filter(img => img.cat === filter);
+
+    // Fade out old items
+    Array.from(grid.children).forEach(el => {
+      el.style.opacity = '0';
+      el.style.transform = 'translateY(10px)';
+    });
+
+    const delay = grid.children.length > 0 ? 220 : 0;
+
+    setTimeout(() => {
+      grid.innerHTML = '';
+
+      if (visibleImages.length === 0) {
+        emptyState.classList.add('show');
+        return;
+      }
+
+      emptyState.classList.remove('show');
+
+      visibleImages.forEach((img, i) => {
+        const item = document.createElement('div');
+        item.className = 'gallery-item';
+        item.dataset.index = i;
+        item.innerHTML = `
+          <img src="${img.src}" alt="${img.alt}" loading="lazy">
+          <div class="gallery-item-overlay">
+            <div class="expand-icon">
+              <svg viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round"
+                  d="M3.75 3.75v4.5m0-4.5h4.5m-4.5 0L9 9
+                     M3.75 20.25v-4.5m0 4.5h4.5m-4.5 0L9 15
+                     M20.25 3.75h-4.5m4.5 0v4.5m0-4.5L15 9
+                     m5.25 11.25h-4.5m4.5 0v-4.5m0 4.5L15 15"/>
+              </svg>
+            </div>
+          </div>`;
+        item.addEventListener('click', () => openLightbox(i));
+        grid.appendChild(item);
+
+        // Staggered reveal
+        const stagger = (i % 9) * 55;
+        setTimeout(() => {
+          item.classList.add('in');
+        }, stagger);
+      });
+    }, delay);
+  }
+
+  /* Filter button clicks */
+  document.getElementById('galleryFilters').addEventListener('click', e => {
+    const btn = e.target.closest('.filter-btn');
+    if (!btn) return;
+    document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
+    btn.classList.add('active');
+    buildGallery(btn.dataset.filter);
+  });
+
+  /* ================================================================
+     LIGHTBOX
+  ================================================================ */
+  const lightbox = document.getElementById('lightbox');
+  const lbImg    = document.getElementById('lbImg');
+  const lbCtr    = document.getElementById('lbCounter');
+
+  function openLightbox(idx) {
+    lightboxIdx = idx;
+    lbImg.src = visibleImages[idx].src;
+    lbImg.alt = visibleImages[idx].alt;
+    lbCtr.textContent = `${idx + 1} / ${visibleImages.length}`;
+    lightbox.classList.add('open');
+    document.body.style.overflow = 'hidden';
+  }
+
+  function closeLightbox() {
+    lightbox.classList.remove('open');
+    document.body.style.overflow = '';
+    setTimeout(() => { lbImg.src = ''; }, 350);
+  }
+
+  function navLightbox(dir) {
+    lightboxIdx = (lightboxIdx + dir + visibleImages.length) % visibleImages.length;
+    lbImg.style.opacity = '0';
+    setTimeout(() => {
+      lbImg.src = visibleImages[lightboxIdx].src;
+      lbImg.alt = visibleImages[lightboxIdx].alt;
+      lbCtr.textContent = `${lightboxIdx + 1} / ${visibleImages.length}`;
+      lbImg.style.transition = 'opacity 0.2s';
+      lbImg.style.opacity = '1';
+    }, 180);
+  }
+
+  document.getElementById('lbClose').addEventListener('click', closeLightbox);
+  document.getElementById('lbPrev').addEventListener('click',  () => navLightbox(-1));
+  document.getElementById('lbNext').addEventListener('click',  () => navLightbox(1));
+  lightbox.addEventListener('click', e => { if (e.target === lightbox) closeLightbox(); });
+
+  document.addEventListener('keydown', e => {
+    if (!lightbox.classList.contains('open')) return;
+    if (e.key === 'Escape')      closeLightbox();
+    if (e.key === 'ArrowLeft')   navLightbox(-1);
+    if (e.key === 'ArrowRight')  navLightbox(1);
+  });
+
+  // Touch swipe on lightbox
+  let tsX = 0;
+  lightbox.addEventListener('touchstart', e => { tsX = e.touches[0].clientX; }, { passive: true });
+  lightbox.addEventListener('touchend',   e => {
+    const d = tsX - e.changedTouches[0].clientX;
+    if (Math.abs(d) > 44) navLightbox(d > 0 ? 1 : -1);
+  }, { passive: true });
+
+  /* ================================================================
+     SCROLL REVEAL — Intersection Observer
+  ================================================================ */
+  const revealObs = new IntersectionObserver(entries => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        entry.target.classList.add('in');
+        revealObs.unobserve(entry.target);
+      }
+    });
+  }, { threshold: 0.1, rootMargin: '0px 0px -30px 0px' });
+
+  document.querySelectorAll('.reveal').forEach(el => revealObs.observe(el));
+
+  /* ================================================================
+     CONTACT FORM — AJAX SUBMISSION
+  ================================================================ */
+  const contactForm = document.getElementById('contactForm');
+  const formSuccess = document.getElementById('formSuccess');
+
+  contactForm.addEventListener('submit', async e => {
+    e.preventDefault();
+    const action = contactForm.action;
+
+    // Fallback to mailto: if Formspree isn't configured yet
+    if (action.includes('YOUR_FORM_ID')) {
+      const name    = document.getElementById('name').value;
+      const email   = document.getElementById('email').value;
+      const type    = document.getElementById('type').value;
+      const date    = document.getElementById('date').value;
+      const message = document.getElementById('message').value;
+      const body    = [
+        message,
+        '',
+        `From: ${name}`,
+        `Reply to: ${email}`,
+        type  ? `Type: ${type}`  : '',
+        date  ? `Date: ${date}`  : '',
+      ].filter(Boolean).join('\n');
+      // CUSTOMIZE: Replace with Jay's actual email address
+      window.location.href = `mailto:jay@joda.photography?subject=Inquiry%20from%20${encodeURIComponent(name)}&body=${encodeURIComponent(body)}`;
+      return;
+    }
+
+    try {
+      const res = await fetch(action, {
+        method: 'POST',
+        body: new FormData(contactForm),
+        headers: { 'Accept': 'application/json' }
+      });
+      if (res.ok) {
+        contactForm.style.display = 'none';
+        formSuccess.classList.add('show');
+      } else {
+        contactForm.submit();
+      }
+    } catch {
+      contactForm.submit();
+    }
+  });
+
+  /* ================================================================
+     INIT
+  ================================================================ */
+  buildGallery('all');
+
+  /* ================================================================
+     SERVICE WORKER — PWA
+  ================================================================ */
+  if ('serviceWorker' in navigator) {
+    window.addEventListener('load', () => {
+      navigator.serviceWorker.register('sw.js').catch(() => {/* non-fatal */});
+    });
+  }
+</script>
+</body>
+</html>
